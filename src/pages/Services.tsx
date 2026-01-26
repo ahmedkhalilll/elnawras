@@ -27,8 +27,6 @@ const Services = () => {
       description: 'حلول فعالة للقضاء على النمل والصراصير نهائياً',
       details: 'نستخدم تقنيات متقدمة للقضاء على النمل والصراصير من المصدر، مع ضمان عدم عودتها.',
       features: ['تحديد مصادر التكاثر', 'علاج شامل للمنطقة', 'مواد آمنة للأطفال', 'ضمان 6 أشهر'],
-      price: 'ابتداءً من 50 د.ك',
-      duration: '2-3 ساعات'
     },
     {
       id: 'bed-bugs',
@@ -37,8 +35,7 @@ const Services = () => {
       description: 'تطهير شامل للمراتب والأثاث من بق الفراش',
       details: 'معالجة متخصصة للمراتب والأثاث باستخدام تقنيات البخار والمواد المعتمدة.',
       features: ['تنظيف بالبخار الساخن', 'مواد مضادة للحساسية', 'فحص شامل للأثاث', 'ضمان 3 أشهر'],
-      price: 'ابتداءً من 80 د.ك',
-      duration: '3-4 ساعات'
+      
     },
     {
       id: 'rodents',
@@ -47,8 +44,7 @@ const Services = () => {
       description: 'إبادة آمنة وفعالة للفئران والقوارض',
       details: 'حلول متكاملة لمكافحة القوارض مع إغلاق نقاط الدخول ومنع العودة.',
       features: ['تحديد نقاط الدخول', 'طعوم آمنة ومعتمدة', 'إغلاق الثقوب', 'متابعة دورية'],
-      price: 'ابتداءً من 60 د.ك',
-      duration: '2-3 ساعات'
+     
     },
     {
       id: 'termites',
@@ -57,8 +53,7 @@ const Services = () => {
       description: 'حماية المباني من أضرار الأرضة والنمل الأبيض',
       details: 'حماية شاملة للمباني من الأرضة باستخدام أحدث التقنيات والمواد المتخصصة.',
       features: ['فحص شامل للمبنى', 'حقن التربة', 'حماية الأخشاب', 'ضمان سنة كاملة'],
-      price: 'ابتداءً من 120 د.ك',
-      duration: '4-6 ساعات'
+      
     },
     {
       id: 'crawling-insects',
@@ -67,8 +62,7 @@ const Services = () => {
       description: 'القضاء على جميع أنواع الحشرات الزاحفة',
       details: 'معالجة شاملة لجميع أنواع الحشرات الزاحفة مثل الخنافس والعناكب والحشرات الأخرى.',
       features: ['تحديد نوع الحشرة', 'علاج مستهدف', 'رش وقائي', 'ضمان 4 أشهر'],
-      price: 'ابتداءً من 45 د.ك',
-      duration: '1-2 ساعة'
+      
     },
     {
       id: 'flying-insects',
@@ -77,8 +71,7 @@ const Services = () => {
       description: 'حلول متقدمة لمكافحة الذباب والبعوض',
       details: 'تقنيات متطورة للقضاء على الحشرات الطائرة مع حلول وقائية طويلة المدى.',
       features: ['رش ضبابي متخصص', 'مصائد ذكية', 'علاج المصادر', 'حماية موسمية'],
-      price: 'ابتداءً من 40 د.ك',
-      duration: '1-2 ساعة'
+      
     }
   ];
 
@@ -131,7 +124,6 @@ const Services = () => {
   const packages = [
     {
       name: 'الباقة الأساسية',
-      price: '75 د.ك',
       duration: 'خدمة واحدة',
       features: [
         'فحص شامل للمكان',
@@ -143,7 +135,6 @@ const Services = () => {
     },
     {
       name: 'الباقة الشاملة',
-      price: '150 د.ك',
       duration: 'خدمة شاملة',
       features: [
         'فحص وتقييم كامل',
@@ -156,7 +147,6 @@ const Services = () => {
     },
     {
       name: 'الباقة السنوية',
-      price: '400 د.ك',
       duration: 'عقد سنوي',
       features: [
         '4 زيارات في السنة',
@@ -176,11 +166,11 @@ const Services = () => {
       <header className="bg-gradient-to-r from-green-600 to-green-700 text-white py-16">
         <div className="container mx-auto px-4 text-center">
           <div className="flex justify-center mb-6">
-            <img 
-              src="./images/WhatsApp Image 2026-01-12 at 1.51.59 AM.jpeg" 
-              alt="شعار شركة النورس"
-              className="h-24 w-auto md:h-28 filter brightness-0 invert"
-            />
+          <img 
+                src="/images/logo.png"
+                alt="شعار شركة النورس"
+                className="h-16 w-auto md:h-20"
+              />
           </div>
           <h1 className="text-5xl font-bold mb-4">خدماتنا المتخصصة</h1>
           <p className="text-xl opacity-90 max-w-2xl mx-auto">
@@ -230,9 +220,21 @@ const Services = () => {
                         </div>
                       ))}
                     </div>
-                    <Button className="w-full btn-primary mt-4">
+                                        <Button
+                      className="w-full btn-primary mt-4"
+                      onClick={() => {
+                        const message = `
+                    مرحباً، أود حجز الخدمة التالية:
+                    الخدمة: ${service.title}
+                    التفاصيل: ${service.details}
+                        `;
+                        const encodedMessage = encodeURIComponent(message);
+                        window.open(`https://wa.me/96555211154?text=${encodedMessage}`, "_blank");
+                      }}
+                    >
                       احجز هذه الخدمة
                     </Button>
+
                   </div>
                 </CardContent>
               </Card>
@@ -298,9 +300,22 @@ const Services = () => {
                       <p className="text-gray-600 dark:text-gray-300">
                         {service.description}
                       </p>
-                      <Button variant="outline" className="mt-4">
-                        اطلب استشارة
+                    <Button
+                                      variant="outline"
+                                      className="mt-4"
+                                      onClick={() => {
+                                        const message = `
+                                    مرحباً، أود طلب استشارة للخدمة:
+                                    الخدمة: ${service.title}
+                                    التفاصيل: ${service.description}
+                                        `;
+                                        const encodedMessage = encodeURIComponent(message);
+                                        window.open(`https://wa.me/96555211154?text=${encodedMessage}`, "_blank");
+                                      }}
+                                    >
+                                      اطلب استشارة
                       </Button>
+
                     </div>
                   </div>
                 </CardContent>
@@ -348,11 +363,23 @@ const Services = () => {
                       </li>
                     ))}
                   </ul>
-                  <Button className={`w-full mt-6 ${
-                    pkg.popular ? 'btn-primary' : ''
-                  }`} variant={pkg.popular ? 'default' : 'outline'}>
-                    اختر هذه الباقة
-                  </Button>
+                  <Button
+                      className={`w-full mt-6 ${pkg.popular ? 'btn-primary' : ''}`}
+                      variant={pkg.popular ? 'default' : 'outline'}
+                      onClick={() => {
+                        const message = `
+                    مرحباً، أود حجز الباقة التالية من شركة النورس:
+                    الباقة: ${pkg.name}
+                    المدة: ${pkg.duration}
+                    المميزات: ${pkg.features.join(', ')}
+                        `;
+                        const encodedMessage = encodeURIComponent(message);
+                        window.open(`https://wa.me/96555211154?text=${encodedMessage}`, "_blank");
+                      }}
+                    >
+                      اختر هذه الباقة
+                        </Button>
+
                 </CardContent>
               </Card>
             ))}
@@ -405,13 +432,19 @@ const Services = () => {
             احجز خدمتك الآن واحصل على استشارة مجانية من خبرائنا
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" className="bg-white text-green-600 hover:bg-gray-100 text-lg px-8 py-4">
-              <Phone className="ml-2 h-5 w-5" />
-              احجز الآن - اتصل بنا
-            </Button>
-            <Button size="lg" variant="outline" className="border-white text-white hover:bg-white/10 text-lg px-8 py-4">
-              احصل على عرض سعر
-            </Button>
+          <Button
+  size="lg"
+  className="bg-white text-green-600 hover:bg-gray-100 text-lg px-8 py-4"
+  onClick={() => {
+    const message = `مرحباً، أود حجز خدمة من شركة النورس للمكافحة.`;
+    const encodedMessage = encodeURIComponent(message);
+    window.open(`https://wa.me/96555211154?text=${encodedMessage}`, "_blank");
+  }}
+>
+  <Phone className="ml-2 h-5 w-5" />
+  احجز الآن - واتساب
+</Button>
+
           </div>
         </div>
       </section>
