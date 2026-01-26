@@ -101,10 +101,10 @@ const Login = () => {
         <div className="container mx-auto px-4 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-4 space-x-reverse">
-              <img 
-                src="./images/WhatsApp Image 2026-01-12 at 1.51.59 AM.jpeg" 
+            <img 
+                src="/images/logo.png"
                 alt="شعار شركة النورس"
-                className="h-14 w-auto md:h-16"
+                className="h-16 w-auto md:h-26"
               />
               <div className="text-sm text-gray-600 dark:text-gray-300">مكافحة الحشرات والقوارض</div>
             </div>
