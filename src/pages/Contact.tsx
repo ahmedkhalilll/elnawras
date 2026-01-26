@@ -13,6 +13,7 @@ import {
   Send,
   CheckCircle,
   Instagram,
+  Facebook,
   Globe
 } from 'lucide-react';
 
@@ -67,10 +68,11 @@ const Contact = () => {
     {
       icon: <Mail className="h-8 w-8" />,
       title: 'البريد الإلكتروني',
-      details: ['info@alnours.com', 'support@alnours.com'],
+      details: ['alnilelazraq997@gmail.com'],
       description: 'استجابة سريعة خلال ساعات',
-      action: 'mailto:info@alnours.com'
+      action: 'mailto:alnilelazraq997@gmail.com'
     },
+    
     {
       icon: <Instagram className="h-8 w-8" />,
       title: 'إنستجرام',
@@ -83,15 +85,22 @@ const Contact = () => {
       title: 'نخدم جميع المحافظات',
       details: ['العاصمة، حولي، الفروانية', 'الجهراء، الأحمدي، مبارك الكبير'],
       description: 'خدمة منزلية في جميع المناطق',
-      action: null
-    }
+      action: 'https://maps.app.goo.gl/Cqktf8Lm6SpDux986'
+    },
+    {
+      icon: <Facebook className="h-8 w-8" />,
+      title: 'فيسبوك',
+      details: ['Alnawras Pest Control'],
+      description: 'تابعنا على فيسبوك',
+      action: 'https://www.facebook.com/share/1CMsddGB7U/?mibextid=wwXIfr'
+    },
   ];
 
   const workingHours = [
-    { day: 'السبت - الخميس', hours: '7:00 ص - 10:00 م' },
-    { day: 'الجمعة', hours: '9:00 ص - 8:00 م' },
-    { day: 'خدمة الطوارئ', hours: '24/7 متاح دائماً' }
+    { day: 'جميع أيام الأسبوع', hours: '24 ساعة يوميًا' },
+    { day: 'خدمة الطوارئ', hours: 'متاحة 24/7' }
   ];
+  
 
   const governorates = [
     'العاصمة',
@@ -119,11 +128,11 @@ const Contact = () => {
       <header className="bg-gradient-to-r from-green-600 to-green-700 text-white py-16">
         <div className="container mx-auto px-4 text-center">
           <div className="flex justify-center mb-6">
-            <img 
-              src="./images/WhatsApp Image 2026-01-12 at 1.51.59 AM.jpeg" 
-              alt="شعار شركة النورس"
-              className="h-24 w-auto md:h-28 filter brightness-0 invert"
-            />
+          <img 
+                src="/images/logo.png"
+                alt="شعار شركة النورس"
+                className="h-16 w-auto md:h-26"
+              />
           </div>
           <h1 className="text-5xl font-bold mb-4">اتصل بنا</h1>
           <p className="text-xl opacity-90 max-w-2xl mx-auto">
@@ -166,11 +175,13 @@ const Contact = () => {
                   </p>
                   {info.action && (
                     <Button 
-                      className="w-full" 
-                      onClick={() => window.open(info.action, '_blank')}
-                    >
-                      تواصل الآن
-                    </Button>
+                    className="w-full" 
+                    onClick={() => window.open(info.action, '_blank')}
+                  >
+                    تواصل الآن
+                  </Button>
+                  
+                  
                   )}
                 </CardContent>
               </Card>
@@ -319,7 +330,7 @@ const Contact = () => {
                       <p className="text-gray-600 dark:text-gray-300">
                         خريطة تفاعلية لجميع مناطق الخدمة
                       </p>
-                      <Button className="mt-4" onClick={() => window.open('https://maps.google.com', '_blank')}>
+                      <Button className="mt-4" onClick={() => window.open('https://maps.app.goo.gl/Cqktf8Lm6SpDux986', '_blank')}>
                         عرض على خرائط جوجل
                       </Button>
                     </div>
@@ -402,12 +413,12 @@ const Contact = () => {
             <Button 
               size="lg" 
               className="bg-white text-green-600 hover:bg-gray-100 h-20 text-lg"
-              onClick={() => window.open('mailto:info@alnours.com')}
+              onClick={() => window.open('mailto:alnilelazraq997@gmail.com')}
             >
               <Mail className="h-8 w-8 ml-3" />
               <div>
                 <div className="font-bold">إيميل</div>
-                <div className="text-sm opacity-75">info@alnours.com</div>
+                <div className="text-sm opacity-75">alnilelazraq997@gmail.com</div>
               </div>
             </Button>
           </div>
